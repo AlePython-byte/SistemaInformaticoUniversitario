@@ -33,8 +33,12 @@ public class SmsNotification extends Notification {
     }
 
     @Override
-    public void showSummary() {
-        super.showSummary();
+    protected String getChannelName() {
+        return "Mensaje de texto";
+    }
+
+    @Override
+    protected void showSpecificDetails() {
         System.out.println("Numero telefono: " + phoneNumber);
         System.out.println("Operador: " + carrier);
         System.out.println("Limite caracteres: " + characterLimit);

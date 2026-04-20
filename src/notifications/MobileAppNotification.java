@@ -27,8 +27,12 @@ public class MobileAppNotification extends Notification {
     }
 
     @Override
-    public void showSummary() {
-        super.showSummary();
+    protected String getChannelName() {
+        return "Aplicacion movil";
+    }
+
+    @Override
+    protected void showSpecificDetails() {
         System.out.println("Token dispositivo: " + deviceToken);
         System.out.println("Titulo: " + title);
         System.out.println("Prioridad: " + priority);

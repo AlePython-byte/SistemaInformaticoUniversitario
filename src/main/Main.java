@@ -14,18 +14,18 @@ public class Main {
     public static void main(String[] args) {
         User user1 = new User(
                 "U001",
-                "Laura Gomez",
-                "laura.gomez@universidad.edu",
+                "David Cabrera",
+                "david.cabrera@universidaducc.edu",
                 "3001234567",
-                "token-app-laura-001"
+                "token-app-david-001"
         );
 
         User user2 = new User(
                 "U002",
-                "Carlos Perez",
-                "carlos.perez@universidad.edu",
+                "Gabriela Benitez",
+                "gabriela.benitez@universidaducc.edu",
                 "3107654321",
-                "token-app-carlos-002"
+                "token-app-gabriela-002"
         );
 
         NotificationFactory factory = new NotificationFactory();
@@ -65,12 +65,17 @@ public class Main {
                 NotificationType.ACADEMIC_EVENT_REGISTRATION_CONFIRMATION
         ));
 
+        System.out.println("SISTEMA UNIVERSITARIO DE NOTIFICACIONES");
+        System.out.println("Total de notificaciones a procesar: " + notifications.size());
+        System.out.println();
+
         // Polymorphism: each item runs its own send() implementation.
+        int notificationNumber = 1;
         for (Notification notification : notifications) {
-            System.out.println("==================================================");
+            System.out.println("NOTIFICACION " + notificationNumber);
             manager.processDelivery(notification);
-            System.out.println("==================================================");
             System.out.println();
+            notificationNumber++;
         }
     }
 }

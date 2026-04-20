@@ -27,14 +27,19 @@ public abstract class Notification {
 
     public abstract void send();
 
+    protected abstract String getChannelName();
+
+    protected abstract void showSpecificDetails();
+
     public void showSummary() {
         System.out.println("Codigo: " + code);
         System.out.println("Tipo: " + getSpanishType());
         System.out.println("Destinatario: " + recipient);
         System.out.println("Mensaje: " + message);
         System.out.println("Fecha de envio: " + getFormattedSentAt());
-        System.out.println("Estado: " + getSpanishStatus());
-        System.out.println("Medio: " + getSpanishChannelName());
+        System.out.println("Estado: " + getStatusLabel());
+        System.out.println("Medio: " + getChannelName());
+        showSpecificDetails();
     }
 
     protected void markAsSent() {
@@ -51,7 +56,7 @@ public abstract class Notification {
         return sentAt == null ? "Pendiente de envio" : sentAt.format(DATE_FORMATTER);
     }
 
-    private String getSpanishStatus() {
+    public String getStatusLabel() {
         return switch (status) {
             case PENDING -> "PENDIENTE";
             case SENT -> "ENVIADA";
@@ -66,22 +71,6 @@ public abstract class Notification {
             case CLASS_CANCELLATION -> "CANCELACION_CLASE";
             case ACADEMIC_EVENT_REGISTRATION_CONFIRMATION -> "CONFIRMACION_INSCRIPCION_EVENTO";
         };
-    }
-
-    private String getSpanishChannelName() {
-        if (this instanceof EmailNotification) {
-            return "Correo electronico";
-        }
-
-        if (this instanceof SmsNotification) {
-            return "Mensaje de texto";
-        }
-
-        if (this instanceof MobileAppNotification) {
-            return "Aplicacion movil";
-        }
-
-        return "Desconocido";
     }
 
     public String getCode() {

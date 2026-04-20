@@ -27,8 +27,12 @@ public class EmailNotification extends Notification {
     }
 
     @Override
-    public void showSummary() {
-        super.showSummary();
+    protected String getChannelName() {
+        return "Correo electronico";
+    }
+
+    @Override
+    protected void showSpecificDetails() {
         System.out.println("Correo destino: " + destinationEmail);
         System.out.println("Asunto: " + subject);
         System.out.println("Remitente: " + sender);

@@ -5,6 +5,7 @@ import model.User;
 import notifications.Notification;
 
 public class NotificationManager {
+    private static final String LINE = "--------------------------------------------------";
 
     public String generateMessage(NotificationType type, User user) {
         return switch (type) {
@@ -20,14 +21,20 @@ public class NotificationManager {
     }
 
     public void processDelivery(Notification notification) {
-        System.out.println("Resumen antes del envio");
+        printSection("1. RESUMEN ANTES DEL ENVIO");
         notification.showSummary();
 
-        System.out.println();
+        printSection("2. EJECUCION DEL ENVIO");
         notification.send();
 
-        System.out.println();
-        System.out.println("Resumen despues del envio");
+        printSection("3. RESUMEN DESPUES DEL ENVIO");
         notification.showSummary();
+        System.out.println("Resultado final: " + notification.getStatusLabel());
+    }
+
+    private void printSection(String title) {
+        System.out.println(LINE);
+        System.out.println(title);
+        System.out.println(LINE);
     }
 }
